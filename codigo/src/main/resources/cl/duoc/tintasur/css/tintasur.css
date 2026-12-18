@@ -1,0 +1,16 @@
+/* Hoja de estilos propia de TintaSur. Paleta: tinta y papel. */
+.root-panel {
+    -fx-background-color: #f4f1ea;      /* papel */
+    -fx-font-family: "Arial";
+    -fx-font-size: 13px;
+}
+
+.titulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;             /* tinta azul */
+}
+
+.mensaje {
+    -fx-text-fill: #4a4a4a;
+}

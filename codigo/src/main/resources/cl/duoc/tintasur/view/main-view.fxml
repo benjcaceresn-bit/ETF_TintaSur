@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.tintasur.controller.MainController"
+      styleClass="root-panel" spacing="12" prefWidth="900" prefHeight="560">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="TintaSur — Órdenes de impresión" styleClass="titulo"/>
+    <Label fx:id="lblMensaje" styleClass="mensaje"/>
+</VBox>

@@ -16,6 +16,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import cl.duoc.tintasur.model.Opciones;
+import javafx.scene.control.ComboBox;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -33,6 +35,7 @@ public class MainController {
     @FXML private TableColumn<Orden, String> colEstado;
     @FXML private TableColumn<Orden, String> colPrecio;
     @FXML private TextField txtBuscar;
+    @FXML private ComboBox<String> cbFiltroTipo;
     @FXML private Label lblCotizacion;
     @FXML private Label lblMensaje;
 
@@ -48,8 +51,13 @@ public class MainController {
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precioTexto"));
 
+        cbFiltroTipo.getItems().add("Todos");
+        cbFiltroTipo.getItems().addAll(Opciones.TIPOS);
+        cbFiltroTipo.setValue("Todos");
+
         filtradas = new FilteredList<>(repositorio.getOrdenes(), o -> true);
         txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltros());
+        cbFiltroTipo.valueProperty().addListener((obs, anterior, nuevo) -> aplicarFiltros());
         tablaOrdenes.setItems(filtradas);
 
         tablaOrdenes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, nueva) ->
@@ -79,7 +87,12 @@ public class MainController {
 
     private void aplicarFiltros() {
         String texto = txtBuscar.getText();
-        filtradas.setPredicate(orden -> coincide(orden, texto));
+        String tipo = cbFiltroTipo.getValue();
+        filtradas.setPredicate(orden -> coincideTipo(orden, tipo) && coincide(orden, texto));
+    }
+
+    private boolean coincideTipo(Orden orden, String tipo) {
+        return tipo == null || tipo.equals("Todos") || orden.getTipo().equals(tipo);
     }
 
     private boolean coincide(Orden orden, String texto) {

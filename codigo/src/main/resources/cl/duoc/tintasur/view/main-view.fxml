@@ -21,6 +21,7 @@
 
     <HBox spacing="8" alignment="CENTER_LEFT">
         <TextField fx:id="txtBuscar" promptText="Buscar por código, cliente o RUT..." HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="cbFiltroTipo" prefWidth="150"/>
         <Button text="Nueva orden" onAction="#onNueva" styleClass="boton-principal"/>
         <Button text="Avanzar estado" onAction="#onAvanzar"/>
         <Button text="Editar" onAction="#onEditar"/>

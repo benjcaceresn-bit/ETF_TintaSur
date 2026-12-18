@@ -39,5 +39,10 @@
         </columns>
     </TableView>
 
+    <VBox styleClass="panel-cotizacion" spacing="4">
+        <Label text="Cotización" styleClass="subtitulo"/>
+        <Label fx:id="lblCotizacion" wrapText="true"/>
+    </VBox>
+
     <Label fx:id="lblMensaje" styleClass="mensaje"/>
 </VBox>

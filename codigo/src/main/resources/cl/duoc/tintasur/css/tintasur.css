@@ -38,3 +38,9 @@
 .table-view .column-header-background {
     -fx-background-color: #dfe6ee;
 }
+
+.panel-cotizacion {
+    -fx-background-color: white;
+    -fx-padding: 10;
+    -fx-border-color: #c9c2b2;
+}

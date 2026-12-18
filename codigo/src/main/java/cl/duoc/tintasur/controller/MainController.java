@@ -33,6 +33,7 @@ public class MainController {
     @FXML private TableColumn<Orden, String> colEstado;
     @FXML private TableColumn<Orden, String> colPrecio;
     @FXML private TextField txtBuscar;
+    @FXML private Label lblCotizacion;
     @FXML private Label lblMensaje;
 
     private final OrdenRepository repositorio =
@@ -51,6 +52,10 @@ public class MainController {
         txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltros());
         tablaOrdenes.setItems(filtradas);
 
+        tablaOrdenes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, nueva) ->
+                mostrarCotizacion(nueva));
+        mostrarCotizacion(null);
+
         lblMensaje.setText("");
         cargarDatos();
     }
@@ -64,6 +69,13 @@ public class MainController {
         }
     }
 
+    private void mostrarCotizacion(Orden orden) {
+        if (orden == null) {
+            lblCotizacion.setText("Seleccione una orden de la tabla para ver su cotización.");
+        } else {
+            lblCotizacion.setText(orden.generarDetalleCotizacion() + "\nPrecio: " + orden.getPrecioTexto());
+        }
+    }
     private void aplicarFiltros() {
         String texto = txtBuscar.getText();
         filtradas.setPredicate(orden -> coincide(orden, texto));
@@ -136,6 +148,7 @@ public class MainController {
             ventana.showAndWait();
 
             lblMensaje.setText("");
+            mostrarCotizacion(tablaOrdenes.getSelectionModel().getSelectedItem());
         } catch (IOException e) {
             new Alert(Alert.AlertType.ERROR, "No se pudo abrir el formulario: " + e.getMessage()).showAndWait();
         }

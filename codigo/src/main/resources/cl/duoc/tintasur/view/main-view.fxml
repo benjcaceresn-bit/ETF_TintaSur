@@ -22,6 +22,7 @@
     <HBox spacing="8" alignment="CENTER_LEFT">
         <TextField fx:id="txtBuscar" promptText="Buscar por código, cliente o RUT..." HBox.hgrow="ALWAYS"/>
         <Button text="Nueva orden" onAction="#onNueva" styleClass="boton-principal"/>
+        <Button text="Avanzar estado" onAction="#onAvanzar"/>
         <Button text="Editar" onAction="#onEditar"/>
         <Button text="Eliminar" onAction="#onEliminar" styleClass="boton-peligro"/>
     </HBox>

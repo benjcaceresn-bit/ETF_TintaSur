@@ -76,6 +76,7 @@ public class MainController {
             lblCotizacion.setText(orden.generarDetalleCotizacion() + "\nPrecio: " + orden.getPrecioTexto());
         }
     }
+
     private void aplicarFiltros() {
         String texto = txtBuscar.getText();
         filtradas.setPredicate(orden -> coincide(orden, texto));
@@ -97,10 +98,33 @@ public class MainController {
     }
 
     @FXML
+    private void onAvanzar() {
+        Orden seleccionada = tablaOrdenes.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            lblMensaje.setText("Seleccione una orden de la tabla para avanzar su estado.");
+            return;
+        }
+        try {
+            repositorio.avanzarEstado(seleccionada);
+            tablaOrdenes.refresh();
+            lblMensaje.setText("La orden " + seleccionada.getCodigo() + " ahora está en estado "
+                    + seleccionada.getEstado() + ".");
+        } catch (ValidacionException e) {
+            lblMensaje.setText(e.getMessage());
+        } catch (PersistenciaException e) {
+            lblMensaje.setText(e.getDetalle());
+        }
+    }
+
+    @FXML
     private void onEditar() {
         Orden seleccionada = tablaOrdenes.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
             lblMensaje.setText("Seleccione una orden de la tabla para editarla.");
+            return;
+        }
+        if (seleccionada.estaEnUltimoEstado()) {
+            lblMensaje.setText("Una orden en estado " + seleccionada.getEstado() + " no se puede editar.");
             return;
         }
         abrirFormulario(seleccionada);
@@ -111,6 +135,10 @@ public class MainController {
         Orden seleccionada = tablaOrdenes.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
             lblMensaje.setText("Seleccione una orden de la tabla para eliminarla.");
+            return;
+        }
+        if (seleccionada.estaEnUltimoEstado()) {
+            lblMensaje.setText("Una orden en estado " + seleccionada.getEstado() + " no se puede eliminar.");
             return;
         }
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,

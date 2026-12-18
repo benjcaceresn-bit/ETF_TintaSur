@@ -14,3 +14,27 @@
 .mensaje {
     -fx-text-fill: #4a4a4a;
 }
+
+.subtitulo {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+
+.error {
+    -fx-text-fill: #b3261e;
+    -fx-font-weight: bold;
+}
+
+.boton-principal {
+    -fx-background-color: #1f3a5f;
+    -fx-text-fill: white;
+}
+
+.boton-peligro {
+    -fx-background-color: #b3261e;
+    -fx-text-fill: white;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #dfe6ee;
+}
